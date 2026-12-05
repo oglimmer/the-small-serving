@@ -1,0 +1,11 @@
+{
+  "name": "kitchen-bot",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "model": "blender -b --factory-startup -P tools/make_robot.py"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

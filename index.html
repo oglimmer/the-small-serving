@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Bot</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #120d0a; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  #stage { position: relative; width: min(100vw, 150vh); aspect-ratio: 3 / 2; touch-action: none; }
+  #stage > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* warm vignette above both layers */
+  #vignette { pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(25,10,0,.45) 100%); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hint { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; color: #f3e2c7cc;
+          font: 600 14px system-ui, sans-serif; letter-spacing: .04em; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage" aria-label="Kitchen game. Use left and right arrow keys to move the robot." role="img">
+  <canvas id="c" width="1536" height="1024"></canvas>
+  <canvas id="gl"></canvas>
+  <div id="vignette"></div>
+</div>
+<div id="status" class="sr-only" aria-live="polite"></div>
+<div class="hint">← → or A / D to drive · tap left / right on touch</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
